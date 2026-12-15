@@ -216,7 +216,7 @@ namespace saras{
 		
 		datalist[newking_index]=datalist[0];
 		if(newking_index!=0)deleted_index[erased_index_size++]=newking_index;
-		else if(newking_index!=1)deleted_index[erased_index_size++]=erasing_index;
+		else if(erasing_index!=1)deleted_index[erased_index_size++]=erasing_index;
 		--datasize;
 		
 		}
