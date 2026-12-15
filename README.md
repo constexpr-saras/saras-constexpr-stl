@@ -38,5 +38,6 @@ saras-constexpr-stl/
 ```
 
 🛠️ Compiler Requirements
-
+```
 • C++20 / C++23 compliant compiler (g++ -std=c++23 or clang++ -std=c++23).
+```
