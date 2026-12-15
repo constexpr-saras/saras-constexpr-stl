@@ -10,7 +10,7 @@ Saras ISO C++23 Constexpr Library — Zero-runtime-overhead data structures and 
 • consteval Graph Algorithms: Verified at compile time via static_assert (including Tarjan's Articulation Points).
 
 📦 Quick Example
-
+```
 cpp
 #include "include/constexpr-map.hpp"
 
@@ -23,13 +23,19 @@ consteval auto build_map() {
     return mp;
 }
 
+
 static_assert(build_map().map_size() == 2);
 static_assert(build_map().count(30) == true);
-Use code with caution.
+
+```
 
 🗂️ Repository Structure
 
-Show Code
+saras-constexpr-stl/
+├── include/
+│   └── constexpr-map.hpp
+└── README.md
+
 
 🛠️ Compiler Requirements
 
