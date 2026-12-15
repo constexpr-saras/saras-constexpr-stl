@@ -1,4 +1,5 @@
 
+
 // Compile-Time Associative Container Implemention - - C++ --
 
 // Copyright (C) 2026 Saras Free Constexpr Software Foundation (SFCSF)
@@ -26,44 +27,6 @@
 
 
 
-
-
-
-/* inserting process:
- * 
- * S0:K:10:index:0;
- * S1:K:50:check(10<50) && 0's right child=null=index:1; {0:10:R:1,1:50};
- * S2:K:30:check(10<30)->(50>30) && 50's left child=null=index:2; {0:10:R:1,1:50:L:2,2:30};
- * S3:K:80:check(10<80)->(50<80) && 50's right child=null=index:3; {0:10:R:1,1:50:L:2:R:3,2:30,3:80};
- * S4:K:90:check(10<90)->(50<90)->(80<90) 80's right child=null index:4; {0:10:R:1,1:50:L:2:R:3,2:30,3:80:R:4,4:90};
- * S5:K:05:check(10>05)->0's right child=null=index:2; {0:10:R:1:L:5,1:50:L:2:R:3,2:30,3:80:R:4,4:90,5:05};
- *
- * 
- */
- 
-/* erasing processing:
- * 
- * erasing key:50;
- * S0: finding index process:
- * check(10<50)->R (50==50)->index=1;
- * 
- * S1: next king finding process;
- * check(datalist[1].is_right_child==true);
- * prev_index=-1,current=datalist[1].right_child_index;
- * 
- * inner loop run based: tree condition(datalist[datalist[current].left_child_index].is_active==false);
- * inner: S0: check_condition(current->left_child_index.is_active==false)break;
- * 
- * newchild=80; 
- * 
- * S2: linking process;
- * 80->left_index=50->left_index; 
- * 
- * 
- * 
- * 
- * 
- */
 
 #include <array>
 #include <cstddef>
@@ -108,7 +71,7 @@ namespace saras{
 				
 				
 		};
-		std::array<size_t,CAPACITY/10+10>deleted_index{};
+		std::array<size_t,CAPACITY>deleted_index{};
 		size_t erased_index_size=0;
 		
 		std::array<node,CAPACITY+1>datalist{};
@@ -130,6 +93,8 @@ namespace saras{
 		    	this->datalist=other.datalist;
 		    	this->size=other.size;
 	    		this->datasize=other.datasize;
+	    		this->deleted_index=other.deleted_index;
+	    		this->erased_index_size=other.erased_index_size;
 	    	}
 			
 		}
@@ -138,6 +103,8 @@ namespace saras{
 	    		this->datalist=other.datalist;
 	    		this->size=other.size;
 	    		this->datasize=other.datasize;
+	    		this->deleted_index=other.deleted_index;
+	    		this->erased_index_size=other.erased_index_size;
 	    	}
 			
 			return *this;
@@ -152,6 +119,7 @@ namespace saras{
 			
 		}
 		constexpr VTP& operator [](KTP key){
+			if(datasize==0)clear();
 			if(datalist[1].is_active==false){
 				datalist[1].key=key;
 				datalist[1].is_active=true;
@@ -248,6 +216,7 @@ namespace saras{
 		
 		datalist[newking_index]=datalist[0];
 		if(newking_index!=0)deleted_index[erased_index_size++]=newking_index;
+		else if(newking_index!=1)deleted_index[erased_index_size++]=erasing_index;
 		--datasize;
 		
 		}
@@ -256,7 +225,7 @@ namespace saras{
 		
 		constexpr int get_newking(size_t erasing_index){
 			
-			if(datalist[erasing_index].is_right_child_index==true){
+			if(datalist[datalist[erasing_index].right_child_index].is_active==true){
 				size_t current=datalist[erasing_index].right_child_index;
 				int prev_index=-1;
 				
@@ -277,7 +246,7 @@ namespace saras{
 				return current;
 				
 			}
-			else if(datalist[erasing_index].is_left_child_index==true){
+			else if(datalist[datalist[erasing_index].left_child_index].is_active==true){
 				size_t current=datalist[erasing_index].left_child_index;
 				int prev_index=-1;
 				
